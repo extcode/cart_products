@@ -131,6 +131,14 @@ class SwitchableControllerActionsPluginUpdater implements UpgradeWizardInterface
 
     protected function getMigrationRecords(): array
     {
+        // TYPO3 14 removed tt_content.list_type; without the column there is nothing to migrate
+        $columnNames = $this->connectionPool->getConnectionForTable('tt_content')
+            ->getSchemaInformation()
+            ->listTableColumnNames('tt_content');
+        if (!in_array('list_type', $columnNames, true)) {
+            return [];
+        }
+
         $checkListTypes = array_unique(array_column(self::MIGRATION_SETTINGS, 'sourceListType'));
 
         $connectionPool = $this->connectionPool;
