@@ -13,6 +13,7 @@ namespace Extcode\CartProducts\Tests\Functional\EventListener\Create;
 
 use Extcode\Cart\Domain\Model\Cart\Product as CartProduct;
 use Extcode\Cart\Domain\Model\Cart\ProductDetailPage;
+use Extcode\Cart\Domain\Model\Cart\ProductImage;
 use Extcode\Cart\Domain\Model\Cart\TaxClass;
 use Extcode\CartProducts\Domain\Model\Product\Product;
 use Extcode\CartProducts\Event\RetrieveProductsFromRequestEvent;
@@ -20,6 +21,7 @@ use Extcode\CartProducts\EventListener\Create\CreateCartProduct;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Mvc\ExtbaseRequestParameters;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -66,6 +68,28 @@ final class CreateCartProductTest extends FunctionalTestCase
         self::assertNull(ProductDetailPage::fromAdditionals($cartProduct));
     }
 
+    #[Test]
+    public function setsTheFirstImageOfTheProduct(): void
+    {
+        $product = self::createProduct();
+        $images = new ObjectStorage();
+        $images->attach(self::createImage(7));
+        $images->attach(self::createImage(8));
+        $product->setImages($images);
+
+        $cartProduct = $this->createCartProduct($product, []);
+
+        self::assertEquals(new ProductImage(7), ProductImage::fromAdditionals($cartProduct));
+    }
+
+    #[Test]
+    public function setsNoImageForAProductWithoutImages(): void
+    {
+        $cartProduct = $this->createCartProduct(self::createProduct(), []);
+
+        self::assertNull(ProductImage::fromAdditionals($cartProduct));
+    }
+
     /**
      * @param array<string, string> $detailPageArguments
      */
@@ -95,7 +119,16 @@ final class CreateCartProductTest extends FunctionalTestCase
         $product = new Product();
         $product->_setProperty('uid', 2);
         $product->_setProperty('quantityDiscounts', new ObjectStorage());
+        $product->setImages(new ObjectStorage());
 
         return $product;
+    }
+
+    private static function createImage(int $fileReferenceUid): FileReference
+    {
+        $image = new FileReference();
+        $image->_setProperty('uid', $fileReferenceUid);
+
+        return $image;
     }
 }

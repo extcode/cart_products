@@ -47,6 +47,7 @@ final class Environment extends BackendEnvironment
                 'trustedHostsPattern' => '.*',
                 'features' => [
                     'cart.linkProductToDetailPage' => true,
+                    'cart.showProductImage' => true,
                 ],
             ],
         ],
