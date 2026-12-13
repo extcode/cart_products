@@ -45,6 +45,9 @@ final class Environment extends BackendEnvironment
         'configurationToUseInTestInstance' => [
             'SYS' => [
                 'trustedHostsPattern' => '.*',
+                'features' => [
+                    'cart.linkProductToDetailPage' => true,
+                ],
             ],
         ],
     ];

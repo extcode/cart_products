@@ -88,5 +88,10 @@ return [
             'l18n_parent' => 7,
             'l10n_source' => 7,
         ],
+        8 => [
+            'uid' => '9',
+            'pid' => '17',
+            'CType' => 'cart_cart',
+        ],
     ],
 ];
