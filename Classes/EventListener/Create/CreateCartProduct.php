@@ -12,6 +12,7 @@ namespace Extcode\CartProducts\EventListener\Create;
  */
 
 use Extcode\Cart\Domain\Model\Cart\Product;
+use Extcode\Cart\Domain\Model\Cart\ProductImage;
 use Extcode\CartProducts\Domain\DetailPage\DetailPageResolver;
 use Extcode\CartProducts\Event\RetrieveProductsFromRequestEvent;
 
@@ -53,6 +54,11 @@ class CreateCartProduct
         $cartProduct->setServiceAttribute1($productProduct->getServiceAttribute1());
         $cartProduct->setServiceAttribute2($productProduct->getServiceAttribute2());
         $cartProduct->setServiceAttribute3($productProduct->getServiceAttribute3());
+
+        $firstImageUid = $productProduct->getFirstImage()?->getUid();
+        if ($firstImageUid !== null) {
+            (new ProductImage($firstImageUid))->addTo($cartProduct);
+        }
 
         $this->detailPageResolver->resolve(
             $productProduct,
