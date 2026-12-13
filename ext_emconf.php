@@ -12,7 +12,7 @@ $EM_CONF['cart_products'] = [
     'constraints' => [
         'depends' => [
             'typo3' => '13.4.0-13.4.99',
-            'cart' => '11.0.0',
+            'cart' => '11.11.0',
         ],
         'conflicts' => [],
         'suggests' => [],

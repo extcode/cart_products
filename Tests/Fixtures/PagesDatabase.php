@@ -178,6 +178,15 @@ return [
             'l10n_parent' => 15,
             'l10n_source' => 15,
         ],
+        16 => [
+            'uid' => '17',
+            'pid' => '1',
+            'title' => 'Cart',
+            'doktype' => PageRepository::DOKTYPE_DEFAULT,
+            'slug' => '/cart',
+            'sorting' => '128',
+            'deleted' => '0',
+        ],
     ],
     'sys_template' => [
         0 => [
@@ -185,6 +194,7 @@ return [
             'pid' => '1',
             'title' => 'Test Template',
             'include_static_file' => 'EXT:fluid_styled_content/Configuration/TypoScript/,EXT:cart_products_test/Configuration/TypoScript,EXT:cart/Configuration/TypoScript,EXT:cart_products/Configuration/TypoScript',
+            'constants' => 'plugin.tx_cart.settings.cart.pid = 17',
         ],
     ],
 ];

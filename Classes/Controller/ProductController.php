@@ -12,6 +12,7 @@ namespace Extcode\CartProducts\Controller;
 use Extcode\Cart\Domain\Model\Cart\Cart;
 use Extcode\Cart\Service\SessionHandler;
 use Extcode\Cart\Utility\CartUtility;
+use Extcode\CartProducts\Domain\DetailPage\DetailPageResolver;
 use Extcode\CartProducts\Domain\Model\Dto\Product\ProductDemand;
 use Extcode\CartProducts\Domain\Model\Product\Product;
 use Extcode\CartProducts\Domain\Repository\CategoryRepository;
@@ -206,9 +207,29 @@ class ProductController extends ActionController
 
         $this->view->assign('product', $product);
         $this->view->assign('cartSettings', $this->cartConfiguration['settings']);
+        $this->view->assign('detailPage', [
+            'pageUid' => $this->request->getAttribute('frontend.page.information')->getId(),
+            'pluginName' => $this->getDetailPluginName(),
+        ]);
 
         $this->assignCurrencyTranslationData();
         return $this->htmlResponse();
+    }
+
+    /**
+     * The form is rendered on the page showing the product, either by one of
+     * these plugins or by a page or plugin showing a single product.
+     */
+    private function getDetailPluginName(): string
+    {
+        $queryParams = $this->request->getQueryParams();
+        foreach (DetailPageResolver::PLUGIN_NAMES as $pluginName) {
+            if (array_key_exists('tx_cartproducts_' . strtolower($pluginName), $queryParams)) {
+                return $pluginName;
+            }
+        }
+
+        return '';
     }
 
     public function teaserAction(): ResponseInterface
