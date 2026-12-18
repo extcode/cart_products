@@ -4,7 +4,7 @@ $EM_CONF['cart_products'] = [
     'title' => 'Cart - Products',
     'description' => 'Shopping Cart(s) for TYPO3 - Products',
     'category' => 'plugin',
-    'version' => '7.3.3',
+    'version' => '7.4.0',
     'state' => 'stable',
     'author' => 'Daniel Gohlke',
     'author_email' => 'ext@extco.de',
@@ -12,7 +12,7 @@ $EM_CONF['cart_products'] = [
     'constraints' => [
         'depends' => [
             'typo3' => '13.4.0-13.4.99',
-            'cart' => '11.0.0',
+            'cart' => '11.11.0',
         ],
         'conflicts' => [],
         'suggests' => [],
